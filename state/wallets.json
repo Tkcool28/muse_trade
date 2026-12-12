@@ -6,15 +6,15 @@
    "style": "soccer combo parlays (daily)",
    "status": "active",
    "added_ts": 1792016496,
-   "watermark": 1797020287,
+   "watermark": 1797040343,
    "eval": {
     "trades_30d": 366,
     "median_hold_d": 0.4,
     "redeems_30d": 34,
     "pnl_alltime": 157322.0
    },
-   "copied_trades": 7,
-   "copied_pnl": -21.85
+   "copied_trades": 8,
+   "copied_pnl": -27.02
   },
   {
    "address": "0x361b16e3ddfe1d415d41008daac2631d94ab74fe",
@@ -58,7 +58,7 @@
    "drop_hold_until": 1794985200,
    "reinstated": "Terry 2026-11-15: reinstated after auto-drop (10 trades, -$0.46); same hold as PEYZ \u2014 auto-drop suspended until 2026-11-18 00:00 MST so the Tue Nov 17 recheck evaluates the full roster",
    "added_ts": 1792016496,
-   "watermark": 1797021747,
+   "watermark": 1797036302,
    "eval": {
     "trades_30d": 296,
     "median_hold_d": 4.2,
