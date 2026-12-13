@@ -6,7 +6,7 @@
    "style": "soccer combo parlays (daily)",
    "status": "active",
    "added_ts": 1792016496,
-   "watermark": 1797088939,
+   "watermark": 1797118277,
    "eval": {
     "trades_30d": 366,
     "median_hold_d": 0.4,
@@ -55,10 +55,10 @@
    "name": "Wiretransferxyz",
    "style": "esports match markets",
    "status": "active",
-   "drop_hold_until": 1794985200,
-   "reinstated": "Terry 2026-11-15: reinstated after auto-drop (10 trades, -$0.46); same hold as PEYZ \u2014 auto-drop suspended until 2026-11-18 00:00 MST so the Tue Nov 17 recheck evaluates the full roster",
+   "drop_hold_until": 1797706517,
+   "reinstated": "Terry 2026-12-12: reinstated after auto-drop (124 copied, -$2.90); ride it out while 7 copy wins sit at 0.9995 pending UMA (~$64.29). Auto-drop suspended 7 days.",
    "added_ts": 1792016496,
-   "watermark": 1797074128,
+   "watermark": 1797092002,
    "eval": {
     "trades_30d": 296,
     "median_hold_d": 4.2,
@@ -66,7 +66,7 @@
     "pnl_alltime": 68799.0
    },
    "copied_trades": 124,
-   "copied_pnl": 2.23
+   "copied_pnl": -2.9
   },
   {
    "address": "0xdaef2be2a19ad331737d06545f85615b094554e9",
