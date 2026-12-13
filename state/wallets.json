@@ -6,7 +6,7 @@
    "style": "soccer combo parlays (daily)",
    "status": "active",
    "added_ts": 1792016496,
-   "watermark": 1797118277,
+   "watermark": 1797142229,
    "eval": {
     "trades_30d": 366,
     "median_hold_d": 0.4,
@@ -58,7 +58,7 @@
    "drop_hold_until": 1797706517,
    "reinstated": "Terry 2026-12-12: reinstated after auto-drop (124 copied, -$2.90); ride it out while 7 copy wins sit at 0.9995 pending UMA (~$64.29). Auto-drop suspended 7 days.",
    "added_ts": 1792016496,
-   "watermark": 1797092002,
+   "watermark": 1797122702,
    "eval": {
     "trades_30d": 296,
     "median_hold_d": 4.2,
