@@ -75,6 +75,32 @@ def test_is_resolved_yes_and_no():
     assert settle.is_resolved(_resolved_market("No")) == "No"
 
 
+def test_is_resolved_auto_resolved_shape():
+    # 2026-12-17: Polymarket auto-resolved esports markets carry
+    # resolutionStatus="resolved" with umaResolutionStatus null. Eleven
+    # winning copy positions sat unsettled up to 13 days because
+    # is_resolved only checked the UMA field.
+    m = {"closed": True, "umaResolutionStatus": None,
+         "umaResolutionStatuses": [], "resolutionStatus": "resolved",
+         "automaticallyResolved": True, "outcomePrices": '["1","0"]'}
+    assert settle.is_resolved(m) == "Yes"
+    m2 = dict(m, outcomePrices='["0","1"]')
+    assert settle.is_resolved(m2) == "No"
+    # Not final yet -> still None, fail closed.
+    m3 = dict(m, resolutionStatus="proposed")
+    assert settle.is_resolved(m3) is None
+    m4 = dict(m, closed=False)
+    assert settle.is_resolved(m4) is None
+
+
+def test_split_payout_auto_resolved_shape():
+    m = {"closed": True, "umaResolutionStatus": None,
+         "resolutionStatus": "resolved", "outcomePrices": '["0.5","0.5"]'}
+    assert settle.split_payout(m, "Yes") == 0.5
+    m2 = dict(m, resolutionStatus="proposed")
+    assert settle.split_payout(m2, "Yes") is None
+
+
 def test_is_resolved_ignores_split():
     # A 0.5/0.5 split is NOT a clean win for either side — it must fall
     # through to split_payout, not resolve as a win/loss.

@@ -89,6 +89,12 @@ Comparison target: Terry's Polycopy (mechanical copy bot, $200 paper).
   token (404 on /price), so it can't be sold either. First use: West Indies
   T20 settled SPLIT @ 0.50 the same day (+$3.62 proceeds, −$1.46 realized).
   Only 2-outcome markets; a clean 1/0 is a win, never a split.
+- **Auto-resolved markets (fixed 2026-12-17):** resolution-final means
+  `umaResolutionStatus == "resolved"` OR `resolutionStatus == "resolved"`.
+  Polymarket auto-resolved markets (esports) carry the second with the UMA
+  field null; checking only UMA left 11 winning copy positions (~$87,
+  +$38.72 realized) unsettled up to 13 days past close. Terry spotted the
+  pile and asked; fix + regression tests same night, 52 tests green.
 
 ## 7. Dashboard
 - `dashboard.html`, regenerated every hook run. Phone-first, dark.

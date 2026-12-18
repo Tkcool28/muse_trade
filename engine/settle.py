@@ -30,10 +30,24 @@ def market_for(p):
         return None
 
 
+def _resolution_final(market):
+    """True when Gamma reports the market's resolution as final.
+
+    Two shapes seen live: UMA-resolved markets carry
+    umaResolutionStatus="resolved"; Polymarket auto-resolved markets
+    (esports, verified 2026-12-17) carry resolutionStatus="resolved"
+    with umaResolutionStatus null and umaResolutionStatuses=[]. Checking
+    only the UMA field left 11 winning copy positions (~$87) unsettled
+    for up to 13 days after their markets closed with final 1/0 prices.
+    """
+    return (market.get("umaResolutionStatus") == "resolved"
+            or market.get("resolutionStatus") == "resolved")
+
+
 def is_resolved(market):
     if not market or not market.get("closed"):
         return None
-    if market.get("umaResolutionStatus") != "resolved":
+    if not _resolution_final(market):
         return None
     try:
         ops = json.loads(market.get("outcomePrices") or "[]")
@@ -62,7 +76,7 @@ def split_payout(market, side):
     """
     if not market or not market.get("closed"):
         return None
-    if market.get("umaResolutionStatus") != "resolved":
+    if not _resolution_final(market):
         return None
     try:
         ops = json.loads(market.get("outcomePrices") or "[]")
