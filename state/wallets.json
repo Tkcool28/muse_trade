@@ -6,7 +6,7 @@
    "style": "soccer combo parlays (daily)",
    "status": "active",
    "added_ts": 1792016496,
-   "watermark": 1798137829,
+   "watermark": 1798157434,
    "eval": {
     "trades_30d": 366,
     "median_hold_d": 0.4,
@@ -14,7 +14,7 @@
     "pnl_alltime": 157322.0
    },
    "copied_trades": 9,
-   "copied_pnl": -27.02
+   "copied_pnl": -32.04
   },
   {
    "address": "0x361b16e3ddfe1d415d41008daac2631d94ab74fe",
