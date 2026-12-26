@@ -4,16 +4,16 @@
    "address": "0x83720820a8aa6c3f20ad71850e7a1a17d16c5223",
    "name": "Jsram",
    "style": "soccer combo parlays (daily)",
-   "status": "active",
+   "status": "dropped",
    "added_ts": 1792016496,
-   "watermark": 1798288105,
+   "watermark": 1798305236,
    "eval": {
     "trades_30d": 366,
     "median_hold_d": 0.4,
     "redeems_30d": 34,
     "pnl_alltime": 157322.0
    },
-   "copied_trades": 9,
+   "copied_trades": 10,
    "copied_pnl": -32.04
   },
   {
