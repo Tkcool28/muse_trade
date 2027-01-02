@@ -115,7 +115,8 @@
    "added_ts": 1798868574,
    "watermark": 1798868574,
    "copied_trades": 0,
-   "copied_pnl": 0.0
+   "copied_pnl": 0.0,
+   "max_open": 4
   },
   {
    "address": "0x492442eab586f242b53bda933fd5de859c8a3782",

@@ -39,7 +39,11 @@ Comparison target: Terry's Polycopy (mechanical copy bot, $200 paper).
   30-day resolution cap on entries (below).
 - Mirror BUYs only (direction, not size). Size: $5/trade (2.5% of bank).
 - Skip if: price moved >4% adverse vs wallet's fill; best-side depth < 3× our
-  size; copy-book tied-up ≥ $60; token has no CLOB book; wallet trade older
+  size; copy-book tied-up ≥ $60; wallet at its per-wallet open cap
+  (`max_open`, added 2027-01-01 on Terry's call — JoeyAroyyOO capped at 4
+  open copies so a ~25-markets/day wallet can't pin the book and starve the
+  roster, the Tokor Oct 2026 lesson; skips shadow-logged `wallet_cap`);
+  token has no CLOB book; wallet trade older
   than 6h when first seen (stale); market resolves >30 days out
   (`long_resolution`, added 2026-10-23 on Terry's call — "one month tops").
 - No copy position lives longer than 21 days (time stop, sold at market).

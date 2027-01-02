@@ -206,6 +206,21 @@ def try_copy_buy(s, w, act):
                        "question": m.get("question", "")[:60],
                        "signal": _sig(w, act, tid, cond, decision="skipped",
                                       skip_reason="thin_book", **base)}
+    # Per-wallet concurrent cap (Terry, 2027-01-01): a hyperactive wallet
+    # must not pin the whole copy cap and starve the roster — Tokor did
+    # exactly that Oct 20-Nov 1, 2026. Optional `max_open` on the wallet;
+    # checked before the book cap so skips attribute to the wallet's cap.
+    max_open = w.get("max_open")
+    if max_open:
+        open_ct = sum(1 for p in s["positions"].values()
+                      if p.get("book") == "copy"
+                      and p.get("wallet") == w["address"])
+        if open_ct >= max_open:
+            return False, {"skip": f"wallet cap ({open_ct}/{max_open} open)",
+                           "question": m.get("question", "")[:60],
+                           "signal": _sig(w, act, tid, cond,
+                                          decision="skipped",
+                                          skip_reason="wallet_cap", **base)}
     if copy_book_tied(s) + COPY_USD > COPY_BOOK_TIED_CAP:
         return False, {"skip": "copy book tied-up cap",
                        "question": m.get("question", "")[:60],

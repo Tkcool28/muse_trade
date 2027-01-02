@@ -171,3 +171,37 @@ def test_drop_fires_with_no_hold(tmp_path, monkeypatch):
     wstate = _wallets_with_hold(tmp_path, monkeypatch, None)
     _poly_copy.recompute_wallet_stats({}, wstate)
     assert wstate["wallets"][0]["status"] == "dropped"
+
+
+def _state_with_open(wallet_addr, n):
+    return {"positions": {
+        f"tok{i}": {"book": "copy", "wallet": wallet_addr, "cost": 5.13,
+                    "question": "held", "side": "Yes"}
+        for i in range(n)}}
+
+
+def test_wallet_cap_blocks_at_max_open(monkeypatch, _patched):
+    # 2027-01-01 (Terry): hyperactive wallet must not pin the copy cap.
+    monkeypatch.setattr(_poly_copy, "market_for", lambda cond: _mkt(10))
+    w = dict(_W, max_open=2)
+    ok, payload = _poly_copy.try_copy_buy(
+        _state_with_open(_W["address"], 2), w, _ACT)
+    assert not ok
+    assert payload["signal"]["skip_reason"] == "wallet_cap"
+    assert _patched == []  # no fill attempted
+
+
+def test_wallet_cap_allows_under_max_open(monkeypatch, _patched):
+    monkeypatch.setattr(_poly_copy, "market_for", lambda cond: _mkt(10))
+    w = dict(_W, max_open=2)
+    ok, payload = _poly_copy.try_copy_buy(
+        _state_with_open(_W["address"], 1), w, _ACT)
+    assert ok
+    assert len(_patched) == 1
+
+
+def test_no_max_open_means_no_wallet_cap(monkeypatch, _patched):
+    monkeypatch.setattr(_poly_copy, "market_for", lambda cond: _mkt(10))
+    ok, payload = _poly_copy.try_copy_buy(
+        _state_with_open(_W["address"], 9), dict(_W), _ACT)
+    assert ok
