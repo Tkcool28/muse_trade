@@ -20,7 +20,15 @@ Comparison target: Terry's Polycopy (mechanical copy bot, $200 paper).
 - Makers pay 0 — but v1 paper fills are always taker (market orders).
 - No fee on winnings at redemption (verified Oct 2026: fees are per-trade).
 - Gas: $0.005 flat per fill (real range $0.001–0.01 on Polygon).
-- Fill price: executable price from CLOB `/price?side=BUY|SELL` at decision time.
+- Fill price: taker BUY pays the best ASK, taker SELL receives the best BID,
+  at decision time. CLOB `/price` semantics VERIFIED LIVE 2027-01-01:
+  `side=BUY` returns the best bid, `side=SELL` the best ask (docs contradict
+  themselves; live book wins). Until 2027-01-01 fills used the raw side quote
+  (buy at bid, sell at ask) — flattered by half the spread on every trade.
+  Terry chose option 1 that night: honest ask/bid going forward, past fills
+  stand as recorded (ledger event `fill_model_change` marks the boundary).
+  Shadow-log `our_price` is ask-based from the same date; earlier signals are
+  bid-based — the graded dataset straddles both regimes.
 - Copy fills include real detection latency: we fill at the price observed when
   the hook first sees the wallet's trade. Never backfilled.
 
@@ -74,6 +82,15 @@ Comparison target: Terry's Polycopy (mechanical copy bot, $200 paper).
   West Indies position could NOT be sold — its CLOB token 404s (market
   resolved 0.5/0.5, no live book) — it stays open pending a split-settle
   fix, which Terry has not authorized.
+  **Proper-test restart 2027-01-01 on Terry's call:** test 1's fills were
+  bid/ask-flattered (§2), so its P&L was closed out (cash $146.47, realized
+  −$53.53 = copy −$30.18 / disc −$23.35, fees $31.51, $0 swept) and does
+  not carry into the new scoreboard. Cash carried (no re-deposit), books
+  zeroed, baseline $146.47, halt line $117.18. Honest ask/bid fills,
+  Wiretransferxyz kept (142 copied / +$68.28 under the old fills — flattered
+  like everything else, still solidly positive), fresh wallets added from
+  Poly2 vetting. Ledger `restart` event carries test 1's closing numbers;
+  wallet copied-trade stats still recompute over full ledger history.
 - 60-day review: need ≥40 closed trades; net realized P&L ≤ $0 kills the
   losing half (keeps a green half); both ≤ $0 = full stop + post-mortem.
 - Daily loss brake: −$15 realized in a day → no new entries until next day.

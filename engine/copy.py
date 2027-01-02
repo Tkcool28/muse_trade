@@ -9,7 +9,7 @@ import json
 import os
 import time
 
-from pm_api import data_activity, gamma_market_by_condition, clob_price, book_depth_ok
+from pm_api import data_activity, gamma_market_by_condition, clob_best_ask, book_depth_ok
 from fees import fee_rate_for
 from ledger import (load_state, save_state, buy, sell, tied_up, log_event,
                     MAX_TRADE_USD)
@@ -140,7 +140,7 @@ def try_copy_buy(s, w, act):
         m = market_for(cond)
         our_price = None
         try:
-            our_price = clob_price(tid, "BUY")
+            our_price = clob_best_ask(tid)
         except RuntimeError:
             pass
         kw = _msig(m, side=token_side(m, tid) if m else p.get("side"))
@@ -172,7 +172,9 @@ def try_copy_buy(s, w, act):
                                       **_msig(m, side))}
     wprice = float(act.get("price") or 0)
     try:
-        our_price = clob_price(tid, "BUY")
+        # Executable price = best ASK, what a copy would actually pay.
+        # (Was the bid until 2027-01-01 — see pm_api.clob_price.)
+        our_price = clob_best_ask(tid)
     except RuntimeError:
         return False, {"skip": "no CLOB book",
                        "question": m.get("question", "")[:60],

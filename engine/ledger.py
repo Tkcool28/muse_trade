@@ -4,7 +4,7 @@ import json
 import os
 import time
 
-from pm_api import clob_price, clob_midpoint
+from pm_api import clob_best_ask, clob_best_bid, clob_midpoint
 from fees import taker_fee, GAS_PER_FILL
 
 ROOT = os.path.expanduser("~/workspace/poly-llm")
@@ -127,7 +127,10 @@ def buy(s, *, book, token_id, condition_id, question, side, usd, market,
     if err:
         return None, err
     try:
-        price = clob_price(tid, "BUY")
+        # Taker buy pays the ASK. (2027-01-01, Terry option 1: fills were
+        # at the bid via /price side=BUY until tonight — flattered. Past
+        # fills stand as recorded; honest ask/bid from here.)
+        price = clob_best_ask(tid)
     except RuntimeError as e:
         return None, f"price fetch failed: {e}"
     if not (0 < price < 1):
@@ -197,7 +200,8 @@ def sell(s, token_id, reason=None):
     if not p:
         return None, "no position"
     try:
-        price = clob_price(tid, "SELL")
+        # Taker sell receives the BID (see buy() note, 2027-01-01).
+        price = clob_best_bid(tid)
     except RuntimeError as e:
         return None, f"price fetch failed: {e}"
     fee = taker_fee(p["shares"], price, None) + GAS_PER_FILL

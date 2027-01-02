@@ -10,8 +10,10 @@ MKT = {"feeSchedule": {"rate": 0.05, "exponent": 1, "takerOnly": True},
        "feesEnabled": True, "feeType": "sports_fees_v3", "endDate": None}
 
 
-def _mock_prices(buy_px=0.50, sell_px=0.50, mid_px=0.50):
-    ledger.clob_price = lambda tid, side: buy_px if side == "BUY" else sell_px
+def _mock_prices(ask_px=0.50, bid_px=0.50, mid_px=0.50):
+    # Taker buy pays the ask, taker sell receives the bid (2027-01-01).
+    ledger.clob_best_ask = lambda tid: ask_px
+    ledger.clob_best_bid = lambda tid: bid_px
     ledger.clob_midpoint = lambda tid: mid_px
 
 
@@ -37,7 +39,7 @@ def test_buy_rejects_over_cap():
 
 
 def test_sell_books_realized_net_of_fees():
-    _mock_prices(buy_px=0.50, sell_px=0.60)
+    _mock_prices(ask_px=0.50, bid_px=0.60)
     s = ledger.fresh_state()
     ledger.buy(s, book="disc", token_id="t1", condition_id="c1",
                question="Q?", side="Yes", usd=5.0, market=MKT)
@@ -105,7 +107,7 @@ def test_drawdown_halt():
 def test_sell_bypasses_halt():
     # 2026-11-14 restart: exits must work while halted, or the halt traps
     # positions (Oct 31-Nov 14: every time-stop exit blocked for 2 weeks).
-    _mock_prices(buy_px=0.50, sell_px=0.40)
+    _mock_prices(ask_px=0.50, bid_px=0.40)
     s = ledger.fresh_state()
     ledger.buy(s, book="copy", token_id="t1", condition_id="c1",
                question="Q?", side="Yes", usd=5.0, market=MKT)
@@ -138,3 +140,22 @@ def test_no_double_spend_same_token_merges():
                           question="Q?", side="Yes", usd=5.0, market=MKT)
     assert err is None
     assert pos["shares"] == 20.0  # merged, not duplicated
+
+
+def test_buy_pays_ask_sell_receives_bid():
+    # 2027-01-01 (Terry option 1): /price side=BUY is the BID, side=SELL
+    # the ASK — verified live. Buys must fill at the ask and sells at the
+    # bid, or every paper fill is flattered by half the spread.
+    _mock_prices(ask_px=0.60, bid_px=0.40, mid_px=0.50)
+    s = ledger.fresh_state()
+    pos, err = ledger.buy(s, book="disc", token_id="t1", condition_id="c1",
+                          question="Q?", side="Yes", usd=5.0, market=MKT)
+    assert err is None
+    assert abs(pos["avg_price"] - 0.60) < 1e-9       # paid the ask
+    assert abs(pos["shares"] - 5.0 / 0.60) < 1e-9
+    r, err = ledger.sell(s, "t1", reason="exit")
+    assert err is None
+    # proceeds = shares*0.40 - fee; fee = shares*.05*.4*.6 + .005
+    shares = 5.0 / 0.60
+    proceeds = shares * 0.40 - (shares * 0.05 * 0.4 * 0.6 + 0.005)
+    assert abs(r - (proceeds - pos["cost"])) < 1e-9  # received the bid

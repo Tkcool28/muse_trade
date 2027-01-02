@@ -53,7 +53,7 @@ _ACT = {"token_id": "1", "condition_id": "0xcond", "price": 0.50,
 @pytest.fixture
 def _patched(monkeypatch):
     calls = []
-    monkeypatch.setattr(_poly_copy, "clob_price", lambda tid, side: 0.5)
+    monkeypatch.setattr(_poly_copy, "clob_best_ask", lambda tid: 0.5)
     monkeypatch.setattr(_poly_copy, "book_depth_ok", lambda *a, **k: True)
 
     def fake_buy(s, **kw):

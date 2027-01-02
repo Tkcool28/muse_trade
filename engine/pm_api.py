@@ -64,9 +64,25 @@ def clob_midpoint(token_id):
 
 
 def clob_price(token_id, side):
-    """Executable taker price for side BUY|SELL."""
+    """Raw CLOB /price quote. VERIFIED LIVE 2027-01-01: side=BUY returns
+    the best BID and side=SELL returns the best ASK (Future No bid 0.954 /
+    ask 0.999; Travis No bid 0.977 / ask 0.999). Polymarket's docs
+    contradict themselves on this; the live book is the authority. Never
+    fill a paper BUY at the BUY quote — that is the bid, cheaper than any
+    real taker could buy, and it flattered every fill Oct 2026–Jan 2027.
+    Use clob_best_ask / clob_best_bid below."""
     d = _get(f"{CLOB}/price", {"token_id": str(token_id), "side": side})
     return float(d.get("price") or 0)
+
+
+def clob_best_ask(token_id):
+    """Price a taker BUY actually pays: the best ask (= /price side=SELL)."""
+    return clob_price(token_id, "SELL")
+
+
+def clob_best_bid(token_id):
+    """Price a taker SELL actually receives: best bid (= /price side=BUY)."""
+    return clob_price(token_id, "BUY")
 
 
 def book_depth_ok(token_id, side, need_shares, multiple=3.0):
