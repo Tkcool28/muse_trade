@@ -97,6 +97,63 @@
    },
    "copied_trades": 24,
    "copied_pnl": -22.84
+  },
+  {
+   "address": "0xc3744a19f42266ce6fa2736f52eae6e178b20f3e",
+   "name": "JoeyAroyyOO",
+   "style": "NBA 1H O/U grinder, ~25 markets/day",
+   "eval": {
+    "poly2_stageB": 69.71,
+    "verdict": "discovered",
+    "median_hold_d": 0.34,
+    "recency": 100.0,
+    "pf_est": 1.06,
+    "settled": 1491,
+    "vetted": "2027-01-01"
+   },
+   "status": "active",
+   "added_ts": 1798868574,
+   "watermark": 1798868574,
+   "copied_trades": 0,
+   "copied_pnl": 0.0
+  },
+  {
+   "address": "0x492442eab586f242b53bda933fd5de859c8a3782",
+   "name": "0x4924",
+   "style": "NBA spreads/O-U whale, slow pace ~3 markets/day",
+   "eval": {
+    "poly2_stageB": 63.1,
+    "verdict": "discovered",
+    "median_hold_d": 0.6,
+    "recency": 31.55,
+    "pf_est": 1.14,
+    "settled": 1059,
+    "vetted": "2027-01-01"
+   },
+   "status": "active",
+   "added_ts": 1798868574,
+   "watermark": 1798868574,
+   "copied_trades": 0,
+   "copied_pnl": 0.0
+  },
+  {
+   "address": "0x56280cd4cf8f902b3971338ddb04038e9dbfabbc",
+   "name": "Po1yamory",
+   "style": "NBA spreads/O-U, high PF, trap-risk 0.19d hold",
+   "eval": {
+    "poly2_stageB": 74.3,
+    "verdict": "pending_review",
+    "median_hold_d": 0.19,
+    "recency": 66.57,
+    "pf_est": 2.01,
+    "settled": 2415,
+    "vetted": "2027-01-01"
+   },
+   "status": "active",
+   "added_ts": 1798868574,
+   "watermark": 1798868574,
+   "copied_trades": 0,
+   "copied_pnl": 0.0
   }
  ]
 }
